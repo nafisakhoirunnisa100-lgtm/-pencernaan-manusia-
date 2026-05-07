@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>Game Organ Pencernaan</title>
+    <style>
+        body { font-family: sans-serif; text-align: center; background: #f0f8ff; }
+        .container { display: flex; justify-content: center; gap: 40px; margin-top: 20px; }
+        #diagram-container { position: relative; width: 300px; }
+        img { width: 100%; border: 2px solid #333; border-radius: 10px; }
+        .labels { display: flex; flex-direction: column; gap: 10px; }
+        .organ-box { 
+            padding: 10px; background: #ffcc00; border: 2px solid #b8860b; 
+            border-radius: 5px; cursor: grab; font-weight: bold; 
+        }
+        .drop-zone { 
+            position: absolute; width: 100px; height: 30px; 
+            border: 2px dashed #666; background: rgba(255,255,255,0.7);
+            transform: translateX(-50%);
+        }
+    </style>
+</head>
+<body>
+
+    <h2>Game Menjodohkan Organ Pencernaan</h2>
+    <p>Seret nama organ ke kotak yang tepat pada gambar!</p>
+
+    <div class="container">
+        <div id="diagram-container">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/c/c5/Digestive_system_diagram_edit.svg/300px-Digestive_system_diagram_edit.svg.png" alt="Anatomi Pencernaan">
+            
+            <div class="drop-zone" style="top: 10%; left: 80%;" id="target-mulut">Mulut?</div>
+            <div class="drop-zone" style="top: 25%; left: 80%;" id="target-lambung">Lambung?</div>
+            <div class="drop-zone" style="top: 60%; left: 80%;" id="target-usus">Usus?</div>
+        </div>
+
+        <div class="labels">
+            <div class="organ-box" draggable="true" id="mulut">Mulut</div>
+            <div class="organ-box" draggable="true" id="lambung">Lambung</div>
+            <div class="organ-box" draggable="true" id="usus">Usus Halus</div>
+        </div>
+    </div>
+
+    <script>
+        const labels = document.querySelectorAll('.organ-box');
+        const zones = document.querySelectorAll('.drop-zone');
+
+        labels.forEach(label => {
+            label.addEventListener('dragstart', (e) => {
+                e.dataTransfer.setData('text', e.target.id);
+            });
+        });
+
+        zones.forEach(zone => {
+            zone.addEventListener('dragover', (e) => e.preventDefault());
+            zone.addEventListener('drop', (e) => {
+                e.preventDefault();
+                const data = e.dataTransfer.getData('text');
+                if (zone.id.includes(data)) {
+                    zone.innerText = document.getElementById(data).innerText;
+                    zone.style.background = "#4CAF50";
+                    zone.style.color = "white";
+                } else {
+                    alert("Salah tempat! Coba lagi.");
+                }
+            });
+        });
+    </script>
+</body>
+</html>
